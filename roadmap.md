@@ -1,8 +1,8 @@
 # Integrated MVP delivery
 
 ## Current request — skill-level evidence
-- [ ] Update the extraction prompt and validation to duration/achievement evidence and exact quotes.
-- [ ] Test duration boundaries, self-descriptions, achievements, and quote preservation.
+- [x] Update the extraction prompt and validation to duration/achievement evidence and exact quotes.
+- [x] Test duration boundaries, self-descriptions, achievements, and quote preservation (11 tests in extraction.test.ts).
 
 ## Current request — CV validation and manual fallback
 - [x] Lower the shared CV minimum to three Unicode characters and verify the supplied Arabic example (44 code points).

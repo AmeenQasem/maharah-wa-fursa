@@ -50,6 +50,7 @@ docs/                     architecture & database docs
 
 ## Conventions
 - Skills assessment shares CV length validation between browser and server in `features/skills-assessment/input.ts`; its searchable common-skills picker adds self-reported skills to the existing review and confirmation flow when extraction yields no skills or input is too short.
+- AI skill levels are never taken from the model's claim: `validateExtraction` in `features/skills-assessment/schema.ts` re-derives them from a verbatim CV quote (duration bands, or a concrete completed achievement), and rejects any quote that is not an exact substring of the submitted text.
 - Arabic-first, `dir="rtl"`; use logical utilities (`ms-/me-/start-/end-`, `text-start`).
 - Colors only via tokens (`brand`, `emerald`, `gold`, `background`…); no raw color classes.
 - New module = entry in `config/modules.ts` + route file + `features/<module>/`.
