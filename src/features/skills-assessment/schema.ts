@@ -11,7 +11,41 @@ export type CandidateSkill = z.infer<typeof skillSchema>;
 export const CATEGORY_LABELS = { technical: "تقنية", professional: "مهنية", language: "لغوية", personal: "شخصية", managerial: "إدارية" };
 export const LEVEL_LABELS = { beginner: "مبتدئ", intermediate: "متوسط", advanced: "متقدم", unspecified: "غير محدد" };
 /** Conservative aliases, not fuzzy matching or inferred skills. */
-const aliases: Record<string, string> = { "js": "javascript", "ts": "typescript", "react.js": "react", "reactjs": "react", "node.js": "nodejs", "node js": "nodejs", "powerbi": "power bi", "ms excel": "excel", "microsoft excel": "excel" };
+const aliases: Record<string, string> = { "js": "javascript", "ts": "typescript", "react.js": "react", "reactjs": "react", "node.js": "nodejs", "node js": "nodejs", "powerbi": "power bi", "ms excel": "excel", "microsoft excel": "excel", ...accountingAliases() };
+
+/**
+ * Accounting & finance track (roadmap path B): exact Arabic/English names of the same skill only.
+ * Ambiguous abbreviations (e.g. "ar", "ap") and product names that are also common words are deliberately excluded.
+ */
+function accountingAliases(): Record<string, string> {
+  const groups: Record<string, string[]> = {
+    "excel": ["اكسل", "إكسل", "مايكروسوفت اكسل", "مايكروسوفت إكسل"],
+    "المحاسبة": ["محاسبة", "accounting"],
+    "المحاسبة المالية": ["financial accounting"],
+    "قيود اليومية": ["القيود اليومية", "journal entries", "journal entry"],
+    "التسويات البنكية": ["تسوية البنوك", "التسوية البنكية", "المطابقات البنكية", "bank reconciliation", "bank reconciliations"],
+    "الذمم المدينة": ["accounts receivable"],
+    "الذمم الدائنة": ["accounts payable"],
+    "الإقفال الشهري": ["الاقفال الشهري", "month-end close", "month end close"],
+    "الإقفال السنوي": ["الاقفال السنوي", "year-end close", "year end close"],
+    "القوائم المالية": ["إعداد القوائم المالية", "اعداد القوائم المالية", "financial statements"],
+    "ifrs": ["المعايير الدولية للتقرير المالي", "المعايير الدولية لإعداد التقارير المالية"],
+    "ضريبة القيمة المضافة": ["vat", "value added tax"],
+    "الزكاة": ["zakat"],
+    "الأصول الثابتة": ["الاصول الثابتة", "fixed assets"],
+    "الإهلاك": ["الاهلاك", "depreciation"],
+    "الرواتب": ["مسير الرواتب", "payroll"],
+    "إعداد الموازنات": ["اعداد الموازنات", "الموازنات التقديرية", "budgeting"],
+    "التحليل المالي": ["financial analysis"],
+    "المراجعة الداخلية": ["التدقيق الداخلي", "internal audit"],
+    "quickbooks": ["كويك بوكس"],
+    "odoo": ["أودو", "اودو"],
+    "daftra": ["دفترة"],
+  };
+  const map: Record<string, string> = {};
+  for (const [canonical, names] of Object.entries(groups)) for (const name of names) map[name.normalize("NFKC").toLocaleLowerCase("en")] = canonical;
+  return map;
+}
 export function canonicalSkill(name: string) {
   const normalized = name.normalize("NFKC").trim().toLocaleLowerCase("en").replace(/\s+/g, " ");
   return aliases[normalized] ?? normalized;
