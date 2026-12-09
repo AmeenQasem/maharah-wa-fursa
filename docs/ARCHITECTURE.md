@@ -31,6 +31,8 @@ src/
   types/                  shared domain types
   integrations/           generated clients — do not edit
 docs/                     architecture & database docs
+supabase/migrations/      live catalog-derived, rebuild-only SQL baseline (not historical changes)
+supabase/tests/           read-only baseline catalog fingerprint comparison
 ```
 
 ## Roles & access
@@ -39,6 +41,12 @@ docs/                     architecture & database docs
   `choose_initial_role()` database function (only non-privileged roles, only once).
 - Route guards (`beforeLoad`) block URL access to other roles' pages. Real data protection is
   RLS: every future table must check `auth.uid()` / `has_role()` in its policies.
+- Current-state caveat (verified 2026-12-09): `handle_new_user()` exists but no live trigger
+  attaches it to Auth; the signup provisioning statement above describes application intent,
+  not a verified database trigger. The baseline preserves this absence without changing behavior.
+- `docs/DATABASE.md` records all eight live tables, policies, grants, six functions, and the
+  sole `profiles_touch` trigger. The rebuild-only baseline must not be applied to the existing
+  database; its successful isolated PostgreSQL replay is checked against live catalog fingerprints.
 
 ## Omaima (أميمة) integration boundary
 - UI depends only on `MatchingProvider` (`src/services/matching/provider.ts`) and the internal

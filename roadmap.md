@@ -1,3 +1,8 @@
+# Current request — live database schema documentation
+- [x] Capture all live application schema objects and privileges as a rebuild-only SQL baseline.
+- [x] Document every table’s RLS permissions and security-definer function; report broader access without changing it.
+- [x] Verify baseline completeness against live catalogs (all nine fingerprint groups match after isolated PostgreSQL replay; negative control detects policy drift) and prepare the documentation commit.
+
 # Integrated MVP delivery
 
 ## Current request — skill-level evidence

@@ -36,6 +36,7 @@ use the editor.
 - External matching engines go behind `MatchingProvider` in `src/services/matching/`, called server-side only, so providers stay swappable.
 - Unbuilt modules use `ModulePlaceholder`; never ship fabricated scores, results or users.
 - Apply schema changes only through Lovable's managed plain-SQL migration workflow; keep the blank Drizzle schema and generated snapshots untouched because they are tool-owned, not ORM models.
+- Treat the catalog-derived SQL baseline as rebuild-only and verify it with the read-only inventory query; never apply it to the existing database because its objects already exist.
 - Authentication actions use the shared exception-safe runner and sanitized public callback destinations because returned SDK errors and navigation failures must release loading states.
 - The root authentication provider owns the single identity listener; recovery continuity is tab-scoped UI state, never permission evidence, and sign-out/account switches clear protected caches.
 - Derive route UX access from the module registry, but enforce every private data operation with RLS or authenticated server middleware and a server-verified role check.
