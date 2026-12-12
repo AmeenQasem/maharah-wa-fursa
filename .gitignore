@@ -30,3 +30,12 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Secrets — never commit (the tracked .env holds publishable values only)
+.env.production
+.env.*.local
+.env.secret*
+*.pem
+*.key
+*.p12
+service-account*.json

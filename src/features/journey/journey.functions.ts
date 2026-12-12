@@ -18,6 +18,8 @@ export const extractSkills = createServerFn({ method: "POST" }).middleware([requ
   .inputValidator((d: unknown) => z.object({ cvText: cvTextSchema }).parse(d))
   .handler(async ({ data, context }) => {
     await requireRole(context, ["job_seeker", "admin"]);
+    const { consumeAiQuota } = await import("@/services/ai/quota");
+    await consumeAiQuota(context.supabase, "skill_extraction");
     const { extractSkillsWithAi, EXTRACTION_MODEL } = await import("@/services/ai/skills.server");
     return { skills: await extractSkillsWithAi(data.cvText), model: EXTRACTION_MODEL };
   });
